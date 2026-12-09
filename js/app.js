@@ -133,44 +133,89 @@
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pm.hidden) close(); });
   })();
 
-  /* ---------- certificates (categories as tabs, real images) ---------- */
+  /* ---------- certificates: one continuous 3D ring (AI + e-SHE together) ---------- */
   var certState = 'all';
+  var count = function (id) { return D.certs.filter(function (c) { return c.cat === id; }).length; };
+  var ring = $('#certGrid'), cards = [], radius = 360, angle = 0, step = 360 / D.certs.length;
+  var userPaused = false, hovering = false, running = false, lastTs = 0, tween = null;
+  var CERT_SPEED = 9; /* degrees per second: one full turn in about 40 s */
+  var certReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function certCard(c, i) {
-    var title = (c.code ? c.code + ' · ' : '') + c.t;
-    var meta = esc(c.by) + (c.note ? ' · ' + esc(c.note) : '') + ' · Issued ' + esc(c.date);
-    return '<article class="cert-card">' +
+    var title = (c.code ? c.code + ' \u00b7 ' : '') + c.t;
+    var meta = esc(c.by) + ' \u00b7 Issued ' + esc(c.date);
+    var group = c.cat === 'ai' ? 'AI' : 'e-SHE';
+    return '<article class="cert3d-card" role="listitem">' +
       '<button class="cert-img" type="button" data-i="' + i + '" aria-label="Enlarge certificate: ' + esc(title) + '">' +
-        '<img src="' + esc(c.img) + '" alt="Certificate: ' + esc(title) + '" loading="lazy" />' +
+        '<img src="' + esc(c.img) + '" alt="Certificate: ' + esc(title) + '" loading="lazy" draggable="false" />' +
         '<span class="ph">' + ICON.cert + '<b>' + esc(c.code || c.by) + '</b></span>' +
       '</button>' +
-      '<div class="cert-body"><span class="kind ok">Verified</span><h3 class="h4">' + esc(title) + '</h3>' +
+      '<div class="cert-body"><span class="kind ok">' + group + ' \u00b7 Verified</span><h3 class="h4">' + esc(title) + '</h3>' +
       '<p class="muted">' + meta + '</p>' +
       '<a class="btn small" href="' + c.url + '" target="_blank" rel="noopener">View certificate</a></div></article>';
   }
   function renderCerts() {
-    var items = D.certs.map(function (c, i) { return { c: c, i: i }; })
-      .filter(function (x) { return certState === 'all' || x.c.cat === certState; });
-    $('#certGrid').innerHTML = items.map(function (x) { return certCard(x.c, x.i); }).join('');
-    var cat = D.certCategories.filter(function (k) { return k.id === certState; })[0];
-    $('#certBlurb').textContent = cat ? cat.blurb : 'All certificates, grouped as Artificial Intelligence and Digital Learning (e-SHE).';
-    $$('#certTabs button').forEach(function (b) {
-      var on = b.dataset.v === certState; b.setAttribute('aria-selected', on); b.classList.toggle('on', on);
-    });
+    ring.innerHTML = D.certs.map(certCard).join('');
+    cards = Array.prototype.slice.call(ring.children);
+    $('#certBlurb').textContent = 'All my certificates in one rotating gallery: Artificial Intelligence (Udacity) and Digital Learning (e-SHE, Ministry of Education). Hover to pause, click a certificate to enlarge.';
     /* show the placeholder when an image file is missing */
     $$('#certGrid .cert-img img').forEach(function (img) {
       var fail = function () { img.closest('.cert-img').classList.add('missing'); };
       if (img.complete && img.naturalWidth === 0) fail();
       img.addEventListener('error', fail);
     });
+    layoutRing(); paint();
   }
-  var count = function (id) { return D.certs.filter(function (c) { return c.cat === id; }).length; };
-  $('#certTabs').innerHTML = '<button type="button" role="tab" data-v="all">All <i>' + D.certs.length + '</i></button>' +
-    D.certCategories.map(function (k) {
-      return '<button type="button" role="tab" data-v="' + k.id + '">' + esc(k.label) + ' <i>' + count(k.id) + '</i></button>';
-    }).join('');
-  $('#certTabs').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return; certState = b.dataset.v; renderCerts();
+  function layoutRing() {
+    if (!cards.length) return;
+    var w = cards[0].offsetWidth || 260;
+    radius = Math.round((w / 2) / Math.tan(Math.PI / cards.length) * 1.14);
+    cards.forEach(function (el, i) { el.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + radius + 'px)'; });
+  }
+  function paint() {
+    ring.style.transform = 'translateZ(' + (-radius) + 'px) rotateY(' + (-angle).toFixed(2) + 'deg)';
+    cards.forEach(function (el, i) {
+      var f = Math.cos((i * step - angle) * Math.PI / 180);          /* 1 = facing you */
+      el.style.opacity = (0.25 + 0.75 * Math.max(0, (f + 0.2) / 1.2)).toFixed(2);
+      el.style.pointerEvents = f > 0.35 ? 'auto' : 'none';
+      el.classList.toggle('front', f > 0.92);
+    });
+  }
+  function certFrame(ts) {
+    if (!running) return;
+    var dt = lastTs ? Math.min(64, ts - lastTs) : 16; lastTs = ts;
+    if (tween) {
+      var p = Math.min(1, (ts - tween.t0) / 650), e = 1 - Math.pow(1 - p, 3);
+      angle = tween.from + tween.delta * e; if (p === 1) tween = null;
+    } else if (!userPaused && !hovering && !certReduce) {
+      angle += CERT_SPEED * dt / 1000;
+    }
+    paint(); requestAnimationFrame(certFrame);
+  }
+  function startCerts() { if (running) return; running = true; lastTs = 0; requestAnimationFrame(certFrame); }
+  function stopCerts() { running = false; }
+  function nudge(dir) {
+    var base = tween ? tween.from + tween.delta : angle;
+    tween = { from: angle, delta: (Math.round(base / step) + dir) * step - angle, t0: performance.now() };
+    startCerts();
+  }
+  $('#cPrev').addEventListener('click', function () { nudge(-1); });
+  $('#cNext').addEventListener('click', function () { nudge(1); });
+  $('#cPlay').addEventListener('click', function () {
+    userPaused = !userPaused;
+    this.setAttribute('aria-pressed', userPaused);
+    this.setAttribute('aria-label', userPaused ? 'Resume rotation' : 'Pause rotation');
+    this.classList.toggle('paused', userPaused);
   });
+  ring.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') hovering = true; });
+  ring.addEventListener('pointerleave', function () { hovering = false; });
+  ring.addEventListener('focusin', function () { hovering = true; });
+  ring.addEventListener('focusout', function () { hovering = false; });
+  addEventListener('resize', function () { layoutRing(); paint(); });
+  /* only animate while the section is on screen */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { en[0].isIntersecting ? startCerts() : stopCerts(); }, { threshold: 0.05 }).observe($('#cert3d'));
+  } else { startCerts(); }
   renderCerts();
 
   /* home teaser: small thumbnails */

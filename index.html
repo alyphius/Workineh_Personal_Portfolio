@@ -123,9 +123,20 @@
   <!-- CERTIFICATES -->
   <section class="page" data-page="certificates" aria-label="Certificates">
     <h1 class="page-title">Certificates</h1>
-    <div class="tabs" id="certTabs" role="tablist" aria-label="Certificate categories"></div>
     <p class="cat-blurb" id="certBlurb"></p>
-    <div class="cert-grid" id="certGrid"></div>
+    <div class="cert3d" id="cert3d">
+      <div class="cert3d-stage">
+        <div class="cert3d-ring" id="certGrid" role="list" aria-label="All certificates, rotating"></div>
+      </div>
+      <div class="cert3d-ctl">
+        <button type="button" class="icon-btn" id="cPrev" aria-label="Previous certificate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="icon-btn" id="cPlay" aria-label="Pause rotation" aria-pressed="false">
+          <svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="cNext" aria-label="Next certificate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
   </section>
 
   <!-- CONTACT -->
