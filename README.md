@@ -1,26 +1,45 @@
-# Workineh portfolio
-[🌐 Visit My Portfolio](https://alyphius.github.io/Workineh_Personal_Portfolio)
+# Workineh Personal Portfolio
 
-Plain HTML/CSS/JS, no build step. Open `index.html` through any web server, or push to GitHub Pages.
+\<p align="center">   \<a href="[https://alyphius.github.io/Workineh_Personal_Portfolio](https://alyphius.github.io/Workineh_Personal_Portfolio)">     \<img src="[https://img.shields.io/badge/Visit_My_Portfolio-6C63FF?style=for-the-badge&logo=googlechrome&logoColor=white](https://img.shields.io/badge/Visit_My_Portfolio-6C63FF?style=for-the-badge\&logo=googlechrome\&logoColor=white)" alt="Visit My Portfolio">   \</a> \</p>
 
-## Add the certificate images
-Put these files in the `certs/` folder (JPG). Until a file exists, a neutral placeholder shows.
+A personal portfolio showcasing my skills, projects, certificates, and contact information.
 
-| File | Certificate |
-|---|---|
-| udacity-ai-fundamentals.jpg | Artificial Intelligence Fundamentals (Udacity) |
-| eshe-oex100.jpg | OEX100 How to Take a Course |
-| eshe-ce101.jpg | CE101 How to Study Effectively |
-| eshe-ce102.jpg | CE102 How to Evaluate Resources |
-| eshe-ce104.jpg | CE104 Set Goals to Manage Your Time |
-| eshe-ce105.jpg | CE105 Academic Integrity |
-| eshe-ce106.jpg | CE106 Keeping Yourself Safe Online |
-| eshe-ds201.jpg | DS201 Strategies for Successful Online Learning |
+**Live Website:** [https://alyphius.github.io/Workineh_Personal_Portfolio](https://alyphius.github.io/Workineh_Personal_Portfolio)
 
-## Contact form
-Uses FormSubmit (formsubmit.co). After you publish the site, send one test message from it.
-FormSubmit emails workinehdabsie3@gmail.com an activation link; click it once and every later message arrives in your inbox.
-The form does not work from a file:// page, only from the live (https) site.
+## Technologies Used
 
-## Edit content
-Everything (skills, projects, certificates, links) is in `js/data.js`.
+- HTML
+- CSS
+- JavaScript
+
+No build step required.
+
+## Add the Certificate Images
+
+Put these JPG files in the `certs/` folder:
+
+| File                        | Certificate                                     |
+| --------------------------- | ----------------------------------------------- |
+| udacity-ai-fundamentals.jpg | Artificial Intelligence Fundamentals (Udacity)  |
+| eshe-oex100.jpg             | OEX100 How to Take a Course                     |
+| eshe-ce101.jpg              | CE101 How to Study Effectively                  |
+| eshe-ce102.jpg              | CE102 How to Evaluate Resources                 |
+| eshe-ce104.jpg              | CE104 Set Goals to Manage Your Time             |
+| eshe-ce105.jpg              | CE105 Academic Integrity                        |
+| eshe-ce106.jpg              | CE106 Keeping Yourself Safe Online              |
+| eshe-ds201.jpg              | DS201 Strategies for Successful Online Learning |
+
+## Contact Form
+
+Uses FormSubmit (formsubmit.co).
+
+After publishing the website, send one test message through the contact form and activate your email using the link sent by FormSubmit.
+
+## Edit Content
+
+Edit `js/data.js` to update:
+
+- Skills
+- Projects
+- Certificates
+- Links
