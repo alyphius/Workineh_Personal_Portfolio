@@ -1,10 +1,8 @@
 # Workineh Personal Portfolio
-
-\<p align="center">   \<a href="[https://alyphius.github.io/Workineh_Personal_Portfolio](https://alyphius.github.io/Workineh_Personal_Portfolio)">     \<img src="[https://img.shields.io/badge/Visit_My_Portfolio-6C63FF?style=for-the-badge&logo=googlechrome&logoColor=white](https://img.shields.io/badge/Visit_My_Portfolio-6C63FF?style=for-the-badge\&logo=googlechrome\&logoColor=white)" alt="Visit My Portfolio">   \</a> \</p>
+       👇
+[🌐 Visit My Portfolio](https://alyphius.github.io/Workineh_Personal_Portfolio)
 
 A personal portfolio showcasing my skills, projects, certificates, and contact information.
-
-**Live Website:** [https://alyphius.github.io/Workineh_Personal_Portfolio](https://alyphius.github.io/Workineh_Personal_Portfolio)
 
 ## Technologies Used
 
