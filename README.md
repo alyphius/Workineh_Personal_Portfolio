@@ -1,4 +1,5 @@
 # Workineh portfolio
+https://alyphius.github.io/Workineh_Personal_Portfolio
 
 Plain HTML/CSS/JS, no build step. Open `index.html` through any web server, or push to GitHub Pages.
 
