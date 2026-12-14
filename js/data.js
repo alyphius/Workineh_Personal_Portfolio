@@ -21,7 +21,7 @@ window.DATA = {
 
   projects: [
     { t:'SnoozeSense', img:'assets/snoozesense-thumb.jpg', k:'AI-Powered Android Application', repo:'https://github.com/alyphius/SnoozeSense',
-      tech:['Python','Librosa','TensorFlow','TensorFlow Lite','Kotlin','Jetpack Compose','LiteRT','Room Database','Google Colab','Android Studio'],
+      tech:['Python','Librosa','TensorFlow','TensorFlow Lite','Kotlin','Jetpack Compose','LiteRT','Room Database','Jupyter Notebook','Android Studio'],
       d:'Android app combining machine learning and audio processing. The AI model was trained with Python, Librosa and TensorFlow, then converted to a lightweight TensorFlow Lite model for mobile deployment.' },
     { t:'Library Management System', img:'assets/library-thumb.jpg', k:'Android + REST API', repo:'https://github.com/alyphius/LibraryManagementSystem',
       tech:['Kotlin','Jetpack Compose','MVVM','PHP 8','REST API','MySQL','XAMPP'],
