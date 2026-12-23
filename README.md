@@ -1,43 +1,72 @@
 # Workineh Personal Portfolio
-       👇
+
 [🌐 Visit My Portfolio](https://alyphius.github.io/Workineh_Personal_Portfolio)
 
 A personal portfolio showcasing my skills, projects, certificates, and contact information.
 
-## Technologies Used
+## Features
 
-- HTML
-- CSS
+- Modern and responsive design.
+- Personal introduction and technical skills.
+- Projects with GitHub links.
+- Project details and technology stacks.
+- Certificates showcase.
+- CV viewing and downloading.
+- Contact form.
+- Social media links.
+
+## Technologies
+
+- HTML5
+- CSS3
 - JavaScript
 
-No build step required.
+## Project Structure
 
-## Add the Certificate Images
+```text
+workineh-portfolio/
+├── assets/
+├── certs/
+├── css/
+├── js/
+├── index.html
+├── README.md
+└── .gitignore
+```
 
-Put these JPG files in the `certs/` folder:
+## Project Display
 
-| File                        | Certificate                                     |
-| --------------------------- | ----------------------------------------------- |
-| udacity-ai-fundamentals.jpg | Artificial Intelligence Fundamentals (Udacity)  |
-| eshe-oex100.jpg             | OEX100 How to Take a Course                     |
-| eshe-ce101.jpg              | CE101 How to Study Effectively                  |
-| eshe-ce102.jpg              | CE102 How to Evaluate Resources                 |
-| eshe-ce104.jpg              | CE104 Set Goals to Manage Your Time             |
-| eshe-ce105.jpg              | CE105 Academic Integrity                        |
-| eshe-ce106.jpg              | CE106 Keeping Yourself Safe Online              |
-| eshe-ds201.jpg              | DS201 Strategies for Successful Online Learning |
+Technology tags are hidden from project cards but remain available inside the View Details modal.
+
+## Certificates
+
+Certificate images are stored in the `certs/` folder.
 
 ## Contact Form
 
-Uses FormSubmit (formsubmit.co).
-
-After publishing the website, send one test message through the contact form and activate your email using the link sent by FormSubmit.
+Uses FormSubmit (formsubmit.co). After the first test submission, verify your email using the confirmation link sent by FormSubmit.
 
 ## Edit Content
 
-Edit `js/data.js` to update:
+- `js/data.js` — Skills, projects, certificates, and links.
+- `js/app.js` — Website functionality.
+- `css/style.css` — Website design.
+- `index.html` — Main website structure.
 
-- Skills
-- Projects
-- Certificates
-- Links
+## Run Locally
+
+Open `index.html` in your browser. No installation required.
+
+## Deployment
+
+Hosted with GitHub Pages.
+
+**Repository:** https://github.com/alyphius/Workineh_Personal_Portfolio
+
+**Website:** https://alyphius.github.io/Workineh_Personal_Portfolio
+
+## Author
+
+**Workineh Dabsie**
+
+GitHub: https://github.com/alyphius

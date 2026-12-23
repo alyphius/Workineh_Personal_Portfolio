@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   'use strict';
   var D = window.DATA;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -25,7 +25,7 @@
     }
     return h;
   }
-  $('#heroSocial').innerHTML = socialLinks(false);
+  $('#heroSocial').innerHTML = '<a class="btn" href="#/contact" data-link>Contact me</a>' + socialLinks(false);
   $('#contactSocial').innerHTML = socialLinks(false);
   $('#cEmail').textContent = D.email; $('#cEmail').href = 'mailto:' + D.email;
   $('#cPhone').textContent = D.phone; $('#cPhone').href = 'tel:' + D.phoneRaw;
@@ -78,11 +78,11 @@
   };
   function pv(t) {
     var P = D.projects.filter(function (x) { return x.t === t; })[0];
-    if (P && P.img) return '<figure class="pv"><img src="' + esc(P.img) + '" alt="' + esc(t) + ' project thumbnail" loading="lazy" width="800" height="400" style="display:block;width:100%;aspect-ratio:2/1;object-fit:cover" /></figure>';
-    return '<figure class="pv"><svg viewBox="0 0 300 150" role="img" aria-label="Illustration of ' + esc(t) + '">' + (ARTS[t] ? ARTS[t]() : '') + '</svg><figcaption>Illustration · real screenshot to be added</figcaption></figure>'; }
+    if (P && P.img) return '<figure class="pv"><img src="' + esc(P.img) + '" alt="' + esc(t) + ' project thumbnail" loading="lazy" width="800" height="400" style="display:block;width:100%;aspect-ratio:2/1;object-fit:contain;background:#101522" /></figure>';
+    return '<figure class="pv"><svg viewBox="0 0 300 150" role="img" aria-label="Illustration of ' + esc(t) + '">' + (ARTS[t] ? ARTS[t]() : '') + '</svg><figcaption>Illustration Â· real screenshot to be added</figcaption></figure>'; }
   function projCard(p) {
     return '<article class="card proj-card">' + pv(p.t) + '<span class="kind big">' + esc(p.k) + '</span><h3 class="h4">' + esc(p.t) + '</h3>' +
-      '<p>' + esc(p.d) + '</p><div class="chips">' + chips(p.tech) + '</div>' +
+      '<p>' + esc(p.d) + '</p>' +
       '<div class="row2"><button type="button" class="btn small" data-detail="' + esc(p.t) + '">View Details</button><a class="btn small" href="' + p.repo + '" target="_blank" rel="noopener">' + ICON.github + 'View on GitHub</a></div></article>';
   }
   $('#projGrid').innerHTML = D.projects.map(projCard).join('');
@@ -232,7 +232,7 @@
     var b = e.target.closest('.cert-img'); if (!b || b.classList.contains('missing')) return;
     var c = D.certs[+b.dataset.i]; lastFocus = b;
     lbImg.src = c.img; lbImg.alt = 'Certificate: ' + c.t;
-    $('#lbCap').textContent = (c.code ? c.code + ' · ' : '') + c.t + ' · ' + c.by + ' · Issued ' + c.date;
+    $('#lbCap').textContent = (c.code ? c.code + ' Â· ' : '') + c.t + ' Â· ' + c.by + ' Â· Issued ' + c.date;
     lb.hidden = false; document.body.classList.add('noscroll'); $('#lbClose').focus();
   });
   function closeLb() { lb.hidden = true; document.body.classList.remove('noscroll'); if (lastFocus) lastFocus.focus(); }
@@ -294,7 +294,7 @@
     if (F['_honey'].value) return; /* bot */
     if (!name || !email || !msg) { setStatus('Please fill in your name, email and message.', 'err'); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setStatus('Please enter a valid email address.', 'err'); return; }
-    btn.disabled = true; btn.textContent = 'Sending…'; setStatus('', '');
+    btn.disabled = true; btn.textContent = 'Sendingâ€¦'; setStatus('', '');
     fetch('https://formsubmit.co/ajax/' + D.email, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -441,3 +441,7 @@
 
   route();
 })();
+
+
+
+
