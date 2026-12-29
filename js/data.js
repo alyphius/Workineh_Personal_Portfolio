@@ -46,7 +46,7 @@ window.DATA = {
   certCategories: [
     { id:'ai', label:'Artificial Intelligence',
       blurb:'Udacity Nanodegree Program, verified completion.' },
-    { id:'eshe', label:'Digital Learning Â· e-SHE Courses',
+    { id:'eshe', label:'Digital Learning· e-SHE Courses',
       blurb:'e-SHE, Ministry of Education (verified). Seven courses, all issued March 7, 2025.' }
   ],
   certs: [
