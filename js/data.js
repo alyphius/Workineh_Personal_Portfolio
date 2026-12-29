@@ -1,4 +1,4 @@
-﻿/* All portfolio content lives here. Edit this file, not the pages. */
+/* All portfolio content lives here. Edit this file, not the pages. */
 window.DATA = {
   email: 'workinehdabsie3@gmail.com',
   phone: '+251 973 524 068',
@@ -52,19 +52,19 @@ window.DATA = {
   certs: [
     { cat:'ai', code:'', t:'Artificial Intelligence Fundamentals', by:'Udacity', note:'Verified Nanodegree Program Completion', date:'February 24, 2026',
       img:'certs/udacity-ai-fundamentals.jpg', url:'https://www.udacity.com/certificate/e/ffcf37c0-10f8-11f1-a67a-e79eff047d21' },
-    { cat:'eshe', code:'OEX100', t:'How to Take a Course', by:'e-SHE· Ministry of Education', date:'March 7, 2025',
+    { cat:'eshe', code:'OEX100', t:'How to Take a Course', by:'e-SHE · Ministry of Education', date:'March 7, 2025',
       img:'certs/eshe-oex100.jpg', url:'https://lms.courses.ethernet.edu.et/certificates/05079ac8eeee48fcb9c52dae9a6164c8' },
-    { cat:'eshe', code:'CE101', t:'How to Study Effectively', by:'e-SHE· Ministry of Education', date:'March 7, 2025',
+    { cat:'eshe', code:'CE101', t:'How to Study Effectively', by:'e-SHE · Ministry of Education', date:'March 7, 2025',
       img:'certs/eshe-ce101.jpg', url:'https://lms.courses.ethernet.edu.et/certificates/53b56d2ad9a7491985c373fe82935aae' },
-    { cat:'eshe', code:'CE102', t:'How to Evaluate Resources', by:'e-SHE· Ministry of Education', date:'March 7, 2025',
+    { cat:'eshe', code:'CE102', t:'How to Evaluate Resources', by:'e-SHE · Ministry of Education', date:'March 7, 2025',
       img:'certs/eshe-ce102.jpg', url:'https://lms.courses.ethernet.edu.et/certificates/9a58af789d1246f9a5d709d33d0bbb10' },
-    { cat:'eshe', code:'CE104', t:'Set Goals to Manage Your Time', by:'e-SHE· Ministry of Education', date:'March 7, 2025',
+    { cat:'eshe', code:'CE104', t:'Set Goals to Manage Your Time', by:'e-SHE · Ministry of Education', date:'March 7, 2025',
       img:'certs/eshe-ce104.jpg', url:'https://lms.courses.ethernet.edu.et/certificates/453856879d8e4d249871df28799ddb09' },
-    { cat:'eshe', code:'CE105', t:'Academic Integrity', by:'e-SHE· Ministry of Education', date:'March 7, 2025',
+    { cat:'eshe', code:'CE105', t:'Academic Integrity', by:'e-SHE · Ministry of Education', date:'March 7, 2025',
       img:'certs/eshe-ce105.jpg', url:'https://lms.courses.ethernet.edu.et/certificates/acec1f27945a45a1b6fd2234c14e787b' },
-    { cat:'eshe', code:'CE106', t:'Keeping Yourself Safe Online', by:'e-SHE· Ministry of Education', date:'March 7, 2025',
+    { cat:'eshe', code:'CE106', t:'Keeping Yourself Safe Online', by:'e-SHE · Ministry of Education', date:'March 7, 2025',
       img:'certs/eshe-ce106.jpg', url:'https://lms.courses.ethernet.edu.et/certificates/d33fdfd09b3d4679ac232b28e5552503' },
-    { cat:'eshe', code:'DS201', t:'Strategies for Successful Online Learning', by:'e-SHE· Ministry of Education', date:'March 7, 2025',
+    { cat:'eshe', code:'DS201', t:'Strategies for Successful Online Learning', by:'e-SHE · Ministry of Education', date:'March 7, 2025',
       img:'certs/eshe-ds201.jpg', url:'https://lms.courses.ethernet.edu.et/certificates/e3c606172f644b6f9521ba4079e755b2' }
   ]
 };
